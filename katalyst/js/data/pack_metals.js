@@ -1,0 +1,286 @@
+// KATalyst – Inhaltspaket: Erze, Metalle, Legierungen, Salzchemie, Pigmente, Edelsteine, Feuerwerk, Baustoffe
+// Format siehe substances.js (S) und reactions.js (R).
+var KAT = globalThis.KAT = globalThis.KAT || {};
+(function (K) {
+  'use strict';
+  const S = K.defSub, R = K.defRx, O = K.overSub;
+
+  // ---------------------------------------------------------------- Rohstoffe
+  S('rocksalt', 'Steinsalz (roh)', 'NaCl + Gips', 's', '#d9cfc4', 'basis', { buy: 0.8, tier: 1, d: 'Billig, aber verunreinigt. In Wasser lösen und eindampfen.' });
+  S('clay', 'Ton', 'Al₂Si₂O₅(OH)₄', 's', '#b98a66', 'basis', { buy: 1, tier: 1, d: 'Formen, trocknen, brennen.' });
+  S('fe_ore', 'Eisenerz', 'Fe₂O₃ + Gestein', 's', '#8a4a3a', 'basis', { buy: 1.5, tier: 1, d: 'Muss erst gemahlen werden.' });
+  S('cu_ore', 'Kupfererz', 'CuFeS₂', 's', '#b8a04a', 'basis', { buy: 3, tier: 2 });
+  S('zn_ore', 'Zinkblende', 'ZnS', 's', '#7a6a4a', 'basis', { buy: 3, tier: 2 });
+  S('pb_ore', 'Bleiglanz', 'PbS', 's', '#6a6f7a', 'basis', { buy: 3, tier: 2, tags: 'toxic' });
+  S('cassiterite', 'Zinnstein', 'SnO₂', 's', '#5a4a3a', 'basis', { buy: 6, tier: 2 });
+  S('mno2', 'Braunstein', 'MnO₂', 's', '#2e2a2a', 'basis', { buy: 5, tier: 2, tags: 'catalyst', d: 'Schwarzes Pulver. Lässt Peroxid schäumen und macht aus Salzsäure ein grünes Gas.' });
+  S('caliche', 'Caliche', 'NaNO₃-Erz', 's', '#d9c9a8', 'basis', { buy: 3, tier: 2, d: 'Salpetererz aus der Atacama-Wüste. Enthält auch etwas Iod.' });
+  S('sylvinite', 'Kalirohsalz', 'KCl + NaCl', 's', '#e0a090', 'basis', { buy: 1.5, tier: 2 });
+  S('borax', 'Borax', 'Na₂B₄O₇', 's', '#f2f2ea', 'basis', { buy: 5, tier: 3 });
+  S('chromite', 'Chromit', 'FeCr₂O₄', 's', '#3a3a34', 'basis', { buy: 6, tier: 4 });
+  S('goldore', 'Golderz', 'Au + Quarz', 's', '#c9b06a', 'basis', { buy: 20, tier: 4 });
+  S('li_brine', 'Lithium-Sole', 'LiCl (verd.)', 'l', '#9fd6d0', 'basis', { buy: 5, tier: 5, d: 'Salzlauge aus dem Salar. Die Sonne erledigt die halbe Arbeit.' });
+  S('co_ore', 'Kobalterz', 'CoAsS', 's', '#7a6a8a', 'basis', { buy: 15, tier: 5 });
+  S('monazite', 'Monazitsand', '(Ce,Nd)PO₄', 's', '#c9a05a', 'basis', { buy: 18, tier: 6, d: 'Enthält Seltene Erden.' });
+  O('ba_so4', { name: 'Schwerspat', buy: 4, tier: 3, v: undefined, d: 'Bariumerz – und Röntgenkontrastmittel.' });
+  O('sr_so4', { name: 'Cölestin', buy: 6, tier: 3, v: undefined, d: 'Strontiumerz. Strontium färbt Flammen rot.' });
+  O('pb_co3', { name: 'Bleiweiß', v: 12 });
+  O('pb_ac', { name: 'Bleizucker' });
+  O('ag_no3', { name: 'Silbernitrat (Höllenstein)' });
+  O('ba_no3', { v: 22, d: 'Färbt Flammen grün.' });
+  O('sr_no3', { v: 26, d: 'Färbt Flammen rot.' });
+
+  // ---------------------------------------------------------------- Metalle & Legierungen
+  S('gravel', 'Schotter', 'Gestein', 's', '#8d8f97', 'werkstoff', { v: 0.4 });
+  S('slag', 'Schlacke', 'CaSiO₃', 's', '#5a5a60', 'werkstoff', { v: 0.3 });
+  S('cu_conc', 'Kupferkonzentrat', 'CuFeS₂ (30 % Cu)', 's', '#c9a83a', 'basis', {});
+  S('zno', 'Zinkweiß', 'ZnO', 's', '#fbfbf6', 'pigment', {});
+  S('pbo', 'Bleiglätte', 'PbO', 's', '#e0b040', 'basis', { tags: 'toxic' });
+  S('pb', 'Blei', 'Pb', 's', '#6f7480', 'metall', { tags: 'metal toxic' });
+  S('sn', 'Zinn', 'Sn', 's', '#c9ced2', 'metall', { tags: 'metal' });
+  S('coke', 'Koks', 'C', 's', '#3a3a3e', 'basis', { tags: 'fuel' });
+  S('pigiron', 'Roheisen', 'Fe + 4 % C', 's', '#5f636c', 'metall', {});
+  S('steel', 'Stahl', 'Fe + C', 's', '#9aa2ad', 'werkstoff', {});
+  S('stainless', 'Edelstahl', 'Fe-Cr-Ni', 's', '#cfd6de', 'werkstoff', {});
+  S('galv', 'Verzinkter Stahl', 'Fe/Zn', 's', '#b9c4cc', 'werkstoff', {});
+  S('bronze', 'Bronze', 'Cu-Sn', 's', '#b87a3a', 'werkstoff', { d: 'Die Legierung, nach der ein ganzes Zeitalter benannt ist.' });
+  S('brass', 'Messing', 'Cu-Zn', 's', '#d9b04a', 'werkstoff', {});
+  S('solder', 'Lötzinn', 'Sn-Pb', 's', '#aab0b6', 'werkstoff', {});
+  S('dural', 'Duraluminium', 'Al-Cu', 's', '#bfc8d2', 'werkstoff', {});
+  S('alpowder', 'Aluminiumpulver', 'Al', 's', '#c9ced6', 'metall', { tags: 'fuel', d: 'Feinster Metallstaub. Hält Abstand von Flammen.' });
+  S('thomas', 'Thomasmehl', 'Ca-Phosphat-Schlacke', 's', '#6a6258', 'dünger', {});
+  S('cr', 'Chrom', 'Cr', 's', '#d6dde6', 'metall', { tags: 'metal' });
+  S('cobalt', 'Cobalt', 'Co', 's', '#8f97a8', 'metall', { tags: 'metal' });
+  S('coo', 'Cobaltoxid', 'CoO', 's', '#3a4a3a', 'basis', {});
+  S('au', 'Feingold', 'Au', 's', '#f2c230', 'metall', { d: '999,9 – reiner geht es kaum.' });
+  S('gold_conc', 'Goldkonzentrat', 'Au (unrein)', 's', '#b89a4a', 'basis', {});
+  S('haucl4', 'Goldchlorid', 'HAuCl₄', 'l', '#e8b030', 'basis', {});
+  S('nd2o3', 'Neodymoxid', 'Nd₂O₃', 's', '#b9c6e8', 'basis', {});
+  S('ceo2', 'Ceroxid', 'CeO₂', 's', '#f2ecc9', 'basis', { tags: 'catalyst' });
+  S('re_sol', 'Seltenerd-Lösung', 'SE³⁺ (gemischt)', 'l', '#d9c9e0', 'basis', {});
+  S('nd', 'Neodym', 'Nd', 's', '#aab2c0', 'metall', { tags: 'metal' });
+  S('magnetalloy', 'Magnetlegierung', 'Nd₂Fe₁₄B', 's', '#70757f', 'werkstoff', {});
+  S('magnet', 'Neodym-Magnet', 'NdFeB', 's', '#c0c6ce', 'technik', {});
+  S('nmc', 'NMC-Kathodenmaterial', 'LiNiMnCoO₂', 's', '#2e3238', 'technik', {});
+
+  // ---------------------------------------------------------------- Salz- und Gaschemie
+  S('bittern', 'Mutterlauge', 'MgCl₂ + Br⁻', 'l', '#c9d6b0', 'basis', { d: 'Was übrig bleibt, wenn das Kochsalz auskristallisiert ist.' });
+  S('br2', 'Brom', 'Br₂', 'l', '#8a2a14', 'basis', { tags: 'toxic oxidizer' });
+  S('mgoh2', 'Magnesiamilch', 'Mg(OH)₂', 's', '#fafafa', 'base', { tags: 'base', d: 'Mildes Mittel gegen Sodbrennen.' });
+  S('kbr', 'Kaliumbromid', 'KBr', 's', '#f4f2ee', 'salz', {});
+  S('agbr', 'Silberbromid', 'AgBr', 's', '#e6e0b0', 'salz', { d: 'Lichtempfindlich!' });
+  S('iodliquor', 'Jodlauge', 'NaIO₃ (verd.)', 'l', '#d6c08a', 'basis', {});
+  S('i2', 'Iod', 'I₂', 's', '#3a2a4a', 'basis', {});
+  S('iodtincture', 'Jodtinktur', 'I₂ in Ethanol', 'l', '#7a3a1a', 'pharma', { tags: 'drug fuel' });
+  S('aquaregia', 'Königswasser', 'HNO₃ + 3 HCl', 'l', '#e8a030', 'säure', { tags: 'acid toxic', d: 'Löst sogar den König der Metalle.' });
+  S('kclo3', 'Kaliumchlorat', 'KClO₃', 's', '#f6f6f2', 'basis', { tags: 'oxidizer', d: 'Starker Sauerstoffspender. Verträgt sich nicht mit Schwefel oder Phosphor.' });
+  S('kmno4', 'Kaliumpermanganat', 'KMnO₄', 's', '#5a1a5a', 'basis', { tags: 'oxidizer' });
+  S('fecl3', 'Eisen(III)-chlorid', 'FeCl₃', 's', '#8a5a1a', 'basis', { d: 'Ätzt Kupfer – praktisch für Leiterplatten.' });
+  S('chlorkalk', 'Chlorkalk', 'Ca(OCl)₂', 's', '#f2f4e0', 'basis', {});
+  S('oleum', 'Oleum', 'H₂SO₄ + SO₃', 'l', '#d9c060', 'säure', { tags: 'acid' });
+  S('cas', 'Calciumsulfid', 'CaS', 's', '#a8a070', 'abfall', { v: -1, tags: 'waste' });
+  S('bas', 'Bariumsulfid', 'BaS', 's', '#b0a888', 'basis', { tags: 'toxic' });
+  S('nano2', 'Natriumnitrit', 'NaNO₂', 's', '#f4f0d8', 'salz', { tags: 'toxic' });
+  S('naf', 'Natriumfluorid', 'NaF', 's', '#f6f6f6', 'salz', {});
+  S('lif', 'Lithiumfluorid', 'LiF', 's', '#f2f2f6', 'salz', {});
+  S('lipf6', 'Leitsalz', 'LiPF₆', 's', '#eef2f6', 'technik', {});
+  S('f2', 'Fluor', 'F₂', 'g', '#e6eeb0', 'gas', { tags: 'toxic oxidizer', d: 'Das reaktivste aller Elemente.' });
+  S('sf6', 'Schwefelhexafluorid', 'SF₆', 'g', '#dfe6ea', 'gas', { d: 'Isoliergas für Hochspannungsanlagen.' });
+  S('o3', 'Ozon', 'O₃', 'g', '#b0d0ff', 'gas', { tags: 'toxic oxidizer' });
+  S('ar', 'Argon', 'Ar', 'g', '#d0c8e8', 'gas', { d: 'Edelgas. Schutzgas beim Schweißen.' });
+  S('he', 'Helium', 'He', 'g', '#f6e8d0', 'gas', { d: 'Für Ballons, Kernspintomografen – und hohe Stimmen.' });
+  S('dryice', 'Trockeneis', 'CO₂ (fest)', 's', '#eef6fa', 'konsum', {});
+  S('ln2', 'Flüssigstickstoff', 'N₂ (−196 °C)', 'l', '#dfeaf6', 'gas', {});
+  S('lox', 'Flüssigsauerstoff', 'O₂ (−183 °C)', 'l', '#a8d0f6', 'gas', { tags: 'oxidizer' });
+  S('lh2', 'Flüssigwasserstoff', 'H₂ (−253 °C)', 'l', '#e8f2fa', 'gas', { tags: 'fuel' });
+  S('h3bo3', 'Borsäure', 'H₃BO₃', 's', '#f8f8f2', 'säure', {});
+  S('alum', 'Alaun', 'KAl(SO₄)₂', 's', '#eef2f6', 'salz', { d: 'Wächst zu wunderschönen Kristallen.' });
+
+  // ---------------------------------------------------------------- Phosphor, Carbid, Hochtemperatur
+  S('p_white', 'Weißer Phosphor', 'P₄', 's', '#f2f0c0', 'basis', { tags: 'toxic fuel', d: 'Leuchtet im Dunkeln und entzündet sich an der Luft. Unter Wasser lagern!' });
+  S('p_red', 'Roter Phosphor', 'P', 's', '#8a2a2a', 'basis', { tags: 'fuel' });
+  S('p2o5', 'Phosphorpentoxid', 'P₄O₁₀', 's', '#fafafa', 'basis', {});
+  S('cac2', 'Calciumcarbid', 'CaC₂', 's', '#6a6a66', 'basis', { d: 'Grauer Stein. Mit Wasser passiert etwas Brennbares.' });
+  S('acetylene', 'Acetylen', 'C₂H₂', 'g', '#e0e6d0', 'organik', { tags: 'fuel' });
+  S('cacn2', 'Kalkstickstoff', 'CaCN₂', 's', '#4a4a4a', 'dünger', {});
+  S('sic', 'Siliciumcarbid', 'SiC', 's', '#3a4a4a', 'werkstoff', { d: 'Fast so hart wie Diamant.' });
+  S('corundum', 'Korund', 'Al₂O₃ (geschmolzen)', 's', '#d9d0c0', 'werkstoff', {});
+  S('ruby', 'Synthetischer Rubin', 'Al₂O₃:Cr', 's', '#e0204a', 'werkstoff', {});
+  S('sapphire', 'Synthetischer Saphir', 'Al₂O₃:Ti', 's', '#2a4ad0', 'werkstoff', {});
+  S('diamond', 'Industriediamant', 'C', 's', '#dff6ff', 'werkstoff', {});
+  S('quartzglass', 'Quarzglas', 'SiO₂ (amorph)', 's', '#e6f6fa', 'werkstoff', {});
+  S('carbonblack', 'Industrieruß', 'C', 's', '#141418', 'pigment', {});
+  S('chromate', 'Natriumdichromat', 'Na₂Cr₂O₇', 's', '#f06a1a', 'basis', { tags: 'toxic oxidizer' });
+  S('cr2o3', 'Chromoxidgrün', 'Cr₂O₃', 's', '#3a7a3a', 'pigment', {});
+  S('chromeyellow', 'Chromgelb', 'PbCrO₄', 's', '#f6c81a', 'pigment', { tags: 'toxic', d: 'Van Goghs Sonnenblumengelb.' });
+  S('minium', 'Mennige', 'Pb₃O₄', 's', '#e0501a', 'pigment', { tags: 'toxic' });
+  S('cobaltblue', 'Kobaltblau', 'CoAl₂O₄', 's', '#1a4ac0', 'pigment', {});
+  S('ultramarine', 'Ultramarin', 'Na-Al-Silikat-Sulfid', 's', '#2a2ad0', 'pigment', { d: 'Einst teurer als Gold – bis man es nachbauen konnte.' });
+
+  // ---------------------------------------------------------------- Glas, Keramik, Baustoffe
+  S('waterglass', 'Wasserglas', 'Na₂SiO₃', 'l', '#d0e6e0', 'basis', {});
+  S('silicawet', 'Kieselgel (feucht)', 'SiO₂·n H₂O', 's', '#e0eef2', 'basis', {});
+  S('silicagel', 'Silicagel', 'SiO₂ (porös)', 's', '#f0f6fa', 'konsum', { d: '„Nicht essen“ – das Trockenmittel aus dem Schuhkarton.' });
+  S('aerogel', 'Aerogel', 'SiO₂ (99 % Luft)', 's', '#d0e8ff', 'technik', { d: 'Gefrorener Rauch: der leichteste Feststoff der Welt.' });
+  S('borosilicate', 'Borosilikatglas', 'SiO₂-B₂O₃', 's', '#c0e6e6', 'werkstoff', { d: 'Laborglas. Hält Hitze und Chemikalien aus.' });
+  S('leadglass', 'Bleikristall', 'SiO₂-PbO', 's', '#e6f6f6', 'werkstoff', {});
+  S('porcmass', 'Porzellanmasse', 'Kaolin + Quarz', 's', '#e6dcd0', 'werkstoff', {});
+  S('greenware', 'Grünling', 'ungebrannt', 's', '#d6ccc0', 'werkstoff', {});
+  S('porcelain', 'Porzellan', 'Mullit', 's', '#fafaff', 'werkstoff', {});
+  S('brick', 'Ziegel', 'gebrannter Ton', 's', '#b0503a', 'werkstoff', {});
+  S('concrete', 'Beton', 'Zement + Zuschlag', 's', '#9a9a9a', 'werkstoff', {});
+  S('stucco', 'Stuckgips', 'CaSO₄·½H₂O', 's', '#f2f0ea', 'werkstoff', {});
+  S('plasterboard', 'Gipskarton', 'Gips + Karton', 's', '#e6e2d6', 'werkstoff', {});
+  S('kalksand', 'Kalksandstein', 'Ca-Silikat-Hydrat', 's', '#eeeae0', 'werkstoff', {});
+
+  // ---------------------------------------------------------------- Pyrotechnik & Batterien
+  S('fw_red', 'Feuerwerk (rot)', 'Sr-Leuchtsatz', 's', '#e0303a', 'sprengstoff', { tags: 'explosive', boom: 2 });
+  S('fw_green', 'Feuerwerk (grün)', 'Ba-Leuchtsatz', 's', '#30c050', 'sprengstoff', { tags: 'explosive', boom: 2 });
+  S('fw_blue', 'Feuerwerk (blau)', 'Cu-Leuchtsatz', 's', '#3060e0', 'sprengstoff', { tags: 'explosive', boom: 2 });
+  S('fw_gold', 'Feuerwerk (gold)', 'Na-Leuchtsatz', 's', '#f2c230', 'sprengstoff', { tags: 'explosive', boom: 2 });
+  S('fw_battery', 'Feuerwerksbatterie', 'alle Farben', 's', '#c040c0', 'sprengstoff', { tags: 'explosive', boom: 3 });
+  S('sparkler', 'Wunderkerzen', 'Ba(NO₃)₂ + Al + Fe', 's', '#c9c9c9', 'sprengstoff', { tags: 'fuel' });
+  S('matches', 'Streichhölzer', 'KClO₃ / P', 's', '#c0392b', 'konsum', { tags: 'fuel' });
+  S('zncbattery', 'Zink-Kohle-Batterie', 'Zn / MnO₂', 's', '#d0a030', 'technik', {});
+  S('pbbattery', 'Bleiakku', 'Pb / PbO₂ / H₂SO₄', 's', '#4a5a6a', 'technik', {});
+
+  // ================================================================ REAKTIONEN
+  // Erzaufbereitung & Verhüttung
+  R('grind', ['fe_ore'], ['fe2o3', 'gravel'], { name: 'Erzaufbereitung' });
+  R('grind', ['cu_ore'], ['cu_conc', 'gravel'], { name: 'Mahlen & Flotation' });
+  R('burn', ['cu_conc'], ['cuo', 'so2'], { name: 'Rösten' });
+  R('burn', ['zn_ore'], ['zno', 'so2'], { name: 'Rösten' });
+  R('furnace', ['zno', 'coal'], ['zn', 'co'], {});
+  R('burn', ['pb_ore'], ['pbo', 'so2'], { name: 'Röstarbeit' });
+  R('furnace', ['pbo', 'coal'], ['pb', 'co2'], {});
+  R('furnace', ['cassiterite', 'coal'], ['sn', 'co2'], {});
+  R('grind', ['goldore'], ['gold_conc', 'gravel'], {});
+  R('grind', ['al'], ['alpowder'], {});
+  R('burn', ['alpowder'], ['al2o3'], { boom: 2, fx: 'flash', msg: 'STAUBEXPLOSION! Feines Metallpulver brennt schlagartig ab.' });
+  R('distill', ['coal'], ['coke', 'coaltar', 'towngas'], { name: 'Verkokung', mk: 2, msg: 'Unter Luftabschluss erhitzt, zerfällt Kohle in Koks, Teer und Gas.' });
+  R('furnace', ['fe2o3', 'coke'], ['pigiron', 'co2', 'slag'], { name: 'Hochofen (Koks)' });
+  R('furnace', ['pigiron', 'o2'], ['steel', 'co2'], { q: 2, name: 'Sauerstoffblasverfahren', mk: 1.3 });
+  R('furnace', ['pigiron', 'o2', 'cao'], ['steel', 'thomas'], { name: 'Thomas-Verfahren', mk: 1.3 });
+  R('arc', ['steel', 'cr', 'ni'], ['stainless*3'], { name: 'Edelstahl-Erschmelzung', mk: 1.3 });
+  R('heat', ['steel', 'zn'], ['galv*2'], { name: 'Feuerverzinken' });
+  R('furnace', ['cu', 'sn'], ['bronze*2'], { msg: 'Willkommen in der Bronzezeit!' });
+  R('furnace', ['cu', 'zn'], ['brass*2'], {});
+  R('heat', ['sn', 'pb'], ['solder*2'], {});
+  R('furnace', ['al', 'cu'], ['dural*2'], {});
+  R('furnace', ['ticl4', 'na'], ['ti', 'na_cl'], { name: 'Hunter-Verfahren', mk: 2 });
+  // Chrom, Cobalt, Barium, Strontium
+  R('furnace', ['chromite', 'na_co3', 'o2'], ['chromate', 'fe2o3', 'co2'], { name: 'Oxidierender Aufschluss' });
+  R('furnace', ['chromate', 'sulfur'], ['cr2o3', 'na_so4'], {});
+  R('burn', ['cr2o3', 'al'], ['cr', 'al2o3'], { fx: 'thermit', fire: 1, q: 4, name: 'Aluminothermie' });
+  R('mix', ['pb_no3', 'chromate'], ['chromeyellow', 'na_no3'], { msg: 'Leuchtend gelber Niederschlag!' });
+  R('heat', ['pbo', 'o2'], ['minium'], {});
+  R('heat', ['co_ore', 'h2so4'], ['co_so4', 'sludge'], { name: 'Säurelaugung' });
+  R('furnace', ['co_co3'], ['coo', 'co2'], {});
+  R('furnace', ['coo', 'al2o3'], ['cobaltblue*2'], { name: 'Thénards Blau', mk: 1.5 });
+  R('furnace', ['coo', 'coal'], ['cobalt', 'co'], {});
+  R('furnace', ['clay', 'na_co3', 'sulfur'], ['ultramarine', 'co2'], { mk: 2, msg: 'Aus Ton, Soda und Schwefel wird das königlichste aller Blaus.' });
+  R('furnace', ['ba_so4', 'coal'], ['bas', 'co2'], { name: 'Schwarzasche-Verfahren' });
+  R('mix', ['bas', 'hcl'], ['ba_cl', 'h2s'], {});
+  R('heat', ['sr_so4', 'na_co3'], ['sr_co3', 'na_so4'], { name: 'Soda-Aufschluss' });
+  // Gold
+  R('mix', ['hno3', 'hcl'], ['aquaregia'], { q: 1, msg: 'Die Mischung färbt sich orange und raucht.' });
+  R('mix', ['gold_conc', 'aquaregia'], ['haucl4', 'sludge'], { msg: 'Das Gold löst sich tatsächlich auf!' });
+  R('mix', ['haucl4', 'fe_so4'], ['au', 'fecl3'], { name: 'Goldfällung', mk: 2, msg: 'Braunes Pulver fällt aus – reines Gold.' });
+  // Seltene Erden & Batteriematerial
+  R('heat', ['monazite', 'h2so4'], ['re_sol', 'sludge'], { name: 'Säureaufschluss' });
+  R('extract', ['re_sol'], ['nd2o3', 'ceo2'], { cat: 'diesel', name: 'Solventextraktion' });
+  R('electro', ['nd2o3'], ['nd', 'o2'], { name: 'Schmelzflusselektrolyse', mk: 1.5 });
+  R('arc', ['nd', 'fe', 'borax'], ['magnetalloy*2'], {});
+  R('form', ['magnetalloy'], ['magnet'], { name: 'Sintern & Magnetisieren', mk: 2 });
+  R('furnace', ['ni_so4', 'co_so4', 'mn_so4', 'lioh'], ['nmc*3', 'so3'], { name: 'Kathoden-Kalzinierung', mk: 2 });
+  // Salze: Eindampfen & Kristallisieren
+  R('crystal', ['rocksalt', 'h2o'], ['na_cl', 'ca_so4'], { name: 'Siedesalz' });
+  R('crystal', ['seawater'], ['na_cl', 'bittern'], { name: 'Salzgarten' });
+  R('crystal', ['sylvinite', 'h2o'], ['k_cl', 'na_cl'], { name: 'Heißlöseverfahren' });
+  R('crystal', ['caliche', 'h2o'], ['na_no3', 'iodliquor'], {});
+  R('crystal', ['na_no3', 'k_cl'], ['k_no3', 'na_cl'], { name: 'Konversionssalpeter', msg: 'Aus zwei Salzlösungen kristallisiert Salpeter.' });
+  R('crystal', ['li_brine'], ['li_cl', 'k_cl'], { name: 'Solarverdunstung' });
+  R('crystal', ['al_so4', 'k_so4', 'h2o'], ['alum*2'], { msg: 'Glasklare Oktaeder wachsen heran.' });
+  R('furnace', ['na_so4', 'ca_co3', 'coal'], ['na_co3', 'cas', 'co2'], { name: 'Leblanc-Verfahren' });
+  // Halogene
+  R('mix', ['iodliquor', 'so2'], ['i2', 'na_so4'], {});
+  R('mix', ['i2', 'ethanol'], ['iodtincture*2'], {});
+  R('mix', ['i2', 'nh3'], [], { boom: 1, msg: 'Iodstickstoff! Schon eine Feder bringt ihn zum Knallen – violetter Rauch überall.' });
+  R('mix', ['bittern', 'cl2'], ['br2', 'mg_cl'], { name: 'Bromgewinnung' });
+  R('mix', ['bittern', 'caoh2'], ['mgoh2', 'ca_cl'], { name: 'Dow-Verfahren' });
+  R('furnace', ['mgoh2'], ['mgo', 'h2o'], {});
+  R('mix', ['br2', 'koh'], ['kbr', 'h2o'], {});
+  R('mix', ['ag_no3', 'kbr'], ['agbr', 'k_no3'], { msg: 'Ein gelblicher Niederschlag, der im Licht dunkel wird.' });
+  R('mix', ['mno2', 'hcl'], ['cl2', 'mn_cl', 'h2o'], { name: 'Chlor nach Scheele' });
+  R('heat', ['mno2', 'h2so4'], ['mn_so4', 'o2', 'h2o'], {});
+  R('furnace', ['mno2', 'koh', 'o2'], ['kmno4', 'h2o'], {});
+  R('mix', ['kmno4', 'glycerin'], [], { boom: 1, fire: 1, msg: 'Erst passiert nichts … dann schießt eine violette Stichflamme hoch!' });
+  R('mix', ['h2o2'], ['h2o', 'o2'], { cat: 'mno2', fx: 'foam', name: 'Katalytische Zersetzung' });
+  R('heat', ['cl2', 'koh'], ['kclo3', 'k_cl'], {});
+  R('heat', ['kclo3'], ['k_cl', 'o2'], { cat: 'mno2' });
+  R('mix', ['kclo3', 'sulfur'], [], { boom: 2, msg: 'Chlorat und Schwefel – schon beim Verreiben geht es hoch!' });
+  R('mix', ['kclo3', 'p_red'], [], { boom: 2, msg: 'Diese Mischung explodiert bei der kleinsten Berührung.' });
+  R('heat', ['fe', 'cl2'], ['fecl3'], { q: 1 });
+  R('mix', ['fecl3', 'cu'], ['cu_cl', 'fe_cl'], { name: 'Kupfer-Ätzen' });
+  R('mix', ['caoh2', 'cl2'], ['chlorkalk'], {});
+  R('mix', ['h2so4', 'so3'], ['oleum'], { q: 1 });
+  R('heat', ['na_no3', 'pb'], ['nano2', 'pbo'], {});
+  R('mix', ['naoh', 'hf'], ['naf', 'h2o'], { q: 1 });
+  R('mix', ['li_co3', 'hf'], ['lif', 'co2', 'h2o'], {});
+  R('cool', ['lif', 'p2o5', 'hf'], ['lipf6'], { mk: 2 });
+  R('electro', ['hf'], ['f2', 'h2'], { name: 'Fluor-Elektrolyse (Moissan)' });
+  R('heat', ['f2', 'sulfur'], ['sf6'], { q: 3, mk: 2 });
+  R('mix', ['borax', 'hcl'], ['h3bo3', 'na_cl'], {});
+  // Lichtbogen
+  R('arc', ['air'], ['no2'], { name: 'Birkeland-Eyde-Verfahren', msg: 'Der Lichtbogen verbrennt die Luft selbst – braunes Gas entsteht.' });
+  R('arc', ['o2'], ['o3'], { name: 'Ozonisator', msg: 'Es riecht nach Gewitter.' });
+  R('arc', ['cao', 'coke'], ['cac2', 'co'], { name: 'Carbid-Ofen' });
+  R('arc', ['sand', 'coke'], ['sic', 'co'], { name: 'Acheson-Verfahren' });
+  R('arc', ['al2o3'], ['corundum'], {});
+  R('arc', ['al2o3', 'cr2o3'], ['ruby'], { name: 'Verneuil-Verfahren', mk: 4, msg: 'Ein blutroter Kristall wächst in der Flamme.' });
+  R('arc', ['al2o3', 'tio2'], ['sapphire'], { name: 'Verneuil-Verfahren', mk: 4 });
+  R('arc', ['sand'], ['quartzglass'], { mk: 1.5 });
+  R('arc', ['phosphate', 'sand', 'coke'], ['p_white', 'slag', 'co'], { name: 'Elektrothermischer Phosphor' });
+  R('arc', ['ch4'], ['acetylene', 'h2'], { name: 'Lichtbogen-Acetylen' });
+  R('heat', ['p_white'], ['p_red'], {});
+  R('burn', ['p_white'], ['p2o5'], { fire: 1, msg: 'Er hat sich von selbst entzündet! Dichter weißer Rauch.' });
+  R('mix', ['p_white', 'air'], ['p2o5'], { fire: 1, msg: 'An der Luft fängt er sofort Feuer!' });
+  R('burn', ['p_red'], ['p2o5'], {});
+  R('mix', ['p2o5', 'h2o'], ['h3po4'], { q: 3, name: 'Thermische Phosphorsäure' });
+  R('mix', ['cac2', 'h2o'], ['acetylene', 'caoh2'], { fx: 'foam', q: 2, msg: 'Es zischt – ein brennbares Gas steigt auf. So leuchteten früher Grubenlampen.' });
+  R('furnace', ['cac2', 'n2'], ['cacn2'], { name: 'Frank-Caro-Verfahren' });
+  R('burn', ['acetylene', 'o2'], ['co2', 'h2o'], { fx: 'flash', q: 4, msg: 'Die heißeste Flamme der Werkstatt: über 3000 °C.' });
+  R('pressure', ['graphite'], ['diamond'], { cat: 'ni', name: 'Hochdruck-Synthese', mk: 6 });
+  R('furnace', ['ch4'], ['carbonblack', 'h2'], { name: 'Methanpyrolyse' });
+  // Tiefkalt
+  R('cool', ['co2'], ['dryice'], {});
+  R('cool', ['n2'], ['ln2'], {});
+  R('cool', ['o2'], ['lox'], {});
+  R('cool', ['h2'], ['lh2'], { mk: 1.5 });
+  // Glas, Keramik, Bau
+  R('heat', ['sand', 'naoh'], ['waterglass'], {});
+  R('mix', ['waterglass', 'h2so4'], ['silicawet', 'na_so4'], { msg: 'Die Lösung erstarrt zu Gallert.' });
+  R('dry', ['silicawet'], ['silicagel'], {});
+  R('pressure', ['silicawet', 'co2'], ['aerogel'], { name: 'Überkritische Trocknung', mk: 5 });
+  R('pressure', ['waterglass', 'al2o3', 'naoh'], ['zeolite*2'], { name: 'Hydrothermalsynthese' });
+  R('furnace', ['sand', 'borax', 'al2o3'], ['borosilicate*2'], { mk: 1.3 });
+  R('furnace', ['sand', 'pbo', 'k_co3'], ['leadglass*2'], {});
+  R('mix', ['clay', 'sand', 'h2o'], ['porcmass*2'], {});
+  R('form', ['porcmass'], ['greenware'], {});
+  R('furnace', ['greenware'], ['porcelain'], { mk: 1.5 });
+  R('furnace', ['clay'], ['brick'], {});
+  R('mix', ['cement', 'sand', 'gravel', 'h2o'], ['concrete*4'], {});
+  R('heat', ['ca_so4'], ['stucco', 'h2o'], {});
+  R('form', ['stucco', 'h2o', 'pulp'], ['plasterboard*2'], {});
+  R('pressure', ['cao', 'sand', 'h2o'], ['kalksand*2'], { name: 'Dampfhärtung' });
+  // Pyrotechnik & Batterien
+  R('form', ['blackpowder', 'sr_no3'], ['fw_red*2'], {});
+  R('form', ['blackpowder', 'ba_no3'], ['fw_green*2'], {});
+  R('form', ['blackpowder', 'cu_cl'], ['fw_blue*2'], {});
+  R('form', ['blackpowder', 'na_no3'], ['fw_gold*2'], {});
+  R('form', ['fw_red', 'fw_green', 'fw_blue', 'fw_gold'], ['fw_battery*4'], { mk: 1.5 });
+  R('form', ['ba_no3', 'alpowder', 'fe'], ['sparkler*3'], {});
+  R('form', ['kclo3', 'p_red', 'wood'], ['matches*3'], {});
+  R('form', ['zn', 'mno2', 'nh4_cl'], ['zncbattery*2'], { mk: 1.3 });
+  R('form', ['pb', 'pbo', 'h2so4'], ['pbbattery*2'], { mk: 1.3 });
+})(KAT);

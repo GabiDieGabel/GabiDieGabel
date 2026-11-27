@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KATalyst – Vom Garagenlabor zum Chemiekonzern</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="hud">
+  <div class="logo">KAT<span>alyst</span></div>
+  <div class="stat" id="hud-money" title="Kontostand">0 $</div>
+  <div class="stat small" id="hud-income" title="Einnahmen der Fabrik pro Sekunde"></div>
+  <div class="level" id="hud-level" title="Entdecke neue Stoffe, um aufzusteigen">
+    <div class="level-name"></div><div class="bar"><i></i></div><div class="level-count"></div>
+  </div>
+  <nav id="tabs">
+    <button data-view="lab">Labor</button>
+    <button data-view="factory">Fabrik</button>
+    <button data-view="fab">Chips</button>
+    <button data-modal="shop">Shop</button>
+    <button data-modal="journal">Journal</button>
+    <button data-modal="market">Markt</button>
+    <button data-modal="trophies">Erfolge</button>
+  </nav>
+  <div class="hud-right">
+    <button id="btn-speed" title="Spielgeschwindigkeit">1×</button>
+    <div id="hud-clock" title="Tageszeit"></div>
+    <button id="btn-music" title="Musik an/aus"></button>
+    <button id="btn-mute" title="Soundeffekte an/aus"></button>
+    <button id="btn-menu" title="Menü"></button>
+  </div>
+</header>
+<div id="goal"></div>
+<main id="main">
+  <aside id="left" class="panel"></aside>
+  <section id="stage">
+    <canvas id="scene"></canvas>
+    <div id="stage-msg"></div>
+    <div id="buildbar"></div>
+  </section>
+  <aside id="right" class="panel"></aside>
+</main>
+<div id="modal" class="hidden"><div class="modal-box"><button class="modal-close"></button><div class="modal-body"></div></div></div>
+<div id="toasts"></div>
+<div id="tip" class="hidden"></div>
+
+<!-- Reihenfolge ist wichtig: Daten -> Logik -> Grafik -> Oberfläche -> Start -->
+<script src="js/data/substances.js"></script>
+<script src="js/data/reactions.js"></script>
+<script src="js/data/machines.js"></script>
+<script src="js/data/pack_metals.js"></script>
+<script src="js/data/pack_organic.js"></script>
+<script src="js/data/pack_bio.js"></script>
+<script src="js/data/pack_tech.js"></script>
+<script src="js/data/goals.js"></script>
+<script src="js/data/pack_fab.js"></script>
+<script src="js/data/pack_life.js"></script>
+<script src="js/data/pack_pharma.js"></script>
+<script src="js/core/chem.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/factory.js"></script>
+<script src="js/gfx/sprites.js"></script>
+<script src="js/gfx/sprites2.js"></script>
+<script src="js/gfx/sprites_fab.js"></script>
+<script src="js/gfx/sprites_pharma.js"></script>
+<script src="js/gfx/fx.js"></script>
+<script src="js/gfx/music.js"></script>
+<script src="js/gfx/cats.js"></script>
+<script src="js/ui/panels.js"></script>
+<script src="js/ui/lab.js"></script>
+<script src="js/ui/factoryview.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
